@@ -82,3 +82,6 @@ htmlcov/
 # Build artifacts
 *.whl
 *.tar.gz
+
+# 의존성 목록은 저장소에 포함
+!requirements*.txt
