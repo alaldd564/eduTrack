@@ -10,3 +10,6 @@ alembic.ini
 .DS_Store
 render.yaml
 node_modules/
+
+# 환경 변수 예시 파일은 저장소에 포함
+!.env.example

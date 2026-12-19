@@ -899,12 +899,16 @@ def get_ai_recommendation_for_student(
         .limit(5)
     ).all()
 
+    # 과제 제목은 DB의 Assignment 테이블에서 조회한다.
+    # (기존 코드는 정적 SUBJECTS 데이터를 dict/속성 혼용으로 조회해 일치 시 AttributeError가 발생했음)
+    assignment_ids = {sub.assignment_id for sub in recent_submissions}
+    assignment_titles = {
+        a.id: a.title
+        for a in db.scalars(select(Assignment).where(Assignment.id.in_(assignment_ids))).all()
+    } if assignment_ids else {}
+
     submissions_for_ai = [
-        {
-            "title": (lambda aid: next((a.title for a in SUBJECTS[0].get("assignments", []) if a.get("id") == aid), "과제"))
-            (sub.assignment_id),
-            "score": sub.score,
-        }
+        {"title": assignment_titles.get(sub.assignment_id, "과제"), "score": sub.score}
         for sub in recent_submissions
     ]
 

@@ -1,10 +1,11 @@
 import json
+import os
 import requests
 from typing import Optional
 
 # Ollama API 설정
-OLLAMA_BASE_URL = "http://localhost:11434"
-MODEL_NAME = "mistral"  # 또는 "neural-chat", "orca-mini" 등
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+MODEL_NAME = os.getenv("OLLAMA_MODEL", "mistral")  # 또는 "neural-chat", "orca-mini" 등
 
 
 def get_ai_recommendation(
